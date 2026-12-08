@@ -1,4 +1,4 @@
-<img width="1731" height="1430" alt="image" src="https://github.com/user-attachments/assets/6a5aac71-5d2a-4858-b855-a69b236ab104" /># Cloud-Security-Portfolio
+# Cloud-Security-Portfolio
 Hands-on AWS cloud security projects using Teraform,IAM,Networking, Monitoring and DevSecOps
 # Cloud Security Portfolio
 
