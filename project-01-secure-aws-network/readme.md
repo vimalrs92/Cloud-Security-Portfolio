@@ -101,6 +101,12 @@ Systems Manager Session| Connected
 **portfolio-app-sg**
 - TCP (8080): Allowed from portfolio-web-sg
 
+  ## Project Evidence
+
+### Public Web Server Test
+
+![Public Web Server Test](public-web-test.png)
+
 
 ## Security Controls
 - Least privilege access.
