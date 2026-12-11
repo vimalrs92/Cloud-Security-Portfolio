@@ -1,6 +1,8 @@
 # Cloud-Security-Portfolio
 Hands-on AWS cloud security projects using Teraform,IAM,Networking, Monitoring and DevSecOps
 aws account info
+estawsmanagement0312@yahoo.com
+A@vqazwsxedcrfv1
 
 
 # Cloud Security Portfolio
