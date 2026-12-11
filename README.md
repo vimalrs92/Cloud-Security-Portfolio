@@ -1,5 +1,8 @@
 # Cloud-Security-Portfolio
 Hands-on AWS cloud security projects using Teraform,IAM,Networking, Monitoring and DevSecOps
+aws account info
+
+
 # Cloud Security Portfolio
 
 Welcome to my Cloud Security Engineering portfolio.
