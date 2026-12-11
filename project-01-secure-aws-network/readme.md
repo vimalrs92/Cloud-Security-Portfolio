@@ -34,9 +34,10 @@ project Objectives
 - GitHub
 - Visual Studio Code
 
-## Architecture
+## Network Architecture
 
-coming soon
+<img width="374" height="359" alt="image" src="https://github.com/user-attachments/assets/e1eaae3f-2b4b-4491-b130-2009ff61568b" />
+
 
 
 ##EC2 Deployment
