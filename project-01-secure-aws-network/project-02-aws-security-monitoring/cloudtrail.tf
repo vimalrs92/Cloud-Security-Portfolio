@@ -77,6 +77,8 @@ data "aws_iam_policy_document" "cloudtrail_bucket_policy" {
 }
 
 resource "aws_cloudtrail" "security_trail" {
+  cloud_watch_logs_group_arn = "${aws_cloudwatch_log_group.security_logs.arn}:*"
+  cloud_watch_logs_role_arn = aws_iam_role.cloudtrail_cloudwatch_role.arn
   name = "${var.project_name}-trail"
   s3_bucket_name = aws_s3_bucket.cloudtrail_logs.id
   include_global_service_events = true
@@ -85,7 +87,7 @@ resource "aws_cloudtrail" "security_trail" {
   enable_log_file_validation = true
 
   depends_on = [
-    aws_s3_bucket_policy.cloudtrail_logs
+    aws_s3_bucket_policy.cloudtrail_logs,aws_iam_role_policy.cloudtrail_cloudwatch_policy
   ]
 
   tags = {
