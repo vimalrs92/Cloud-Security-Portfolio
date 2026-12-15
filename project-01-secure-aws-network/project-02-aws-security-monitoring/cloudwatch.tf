@@ -1,3 +1,13 @@
+resource "aws_cloudwatch_log_group" "security_logs" {
+  name = "/aws/cloudtrail/${var.project_name}"
+  retention_in_days = 90
+
+  tags = {
+    Name = "security-monitoring-logs"
+    Project = var.project_name
+  }
+}
+
 resource "aws_iam_role" "cloudtrail_cloudwatch_role" {
   name = "${var.project_name}-cloudtrail-cloudwatch-role"
 
@@ -29,18 +39,3 @@ resource "aws_iam_role_policy" "cloudtrail_cloudwatch_policy" {
     }]
   })
 }
-
-resource "aws_cloudtrail" "security_trail" {
-  name = "${var.project_name}-trail"
-  s3_bucket_name = aws_s3_bucket.cloudtrail_logs.id
-  include_global_service_events = true
-  is_multi_region_trail = true
-  enable_logging = true
-  enable_log_file_validation = true
-
-  cloud_watch_logs_group_arn = "${aws_cloudwatch_log_group.security_logs.arn}:*"
-  cloud_watch_logs_role_arn = aws_iam_role.cloudtrail_cloudwatch_role.arn
-
-  depends_on = [
-    aws_s3_bucket_policy.cloudtrail_logs,
-    aws_iam_role_policy.cloudtrail_cloudwatch_policy
