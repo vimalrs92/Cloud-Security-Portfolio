@@ -67,6 +67,12 @@ data "aws_iam_policy_document" "cloudtrail_bucket_policy" {
     actions = ["s3:PutObject"]
     resources = ["${aws_s3_bucket.cloudtrail_logs.arn}/AWSLogs/${data.aws_caller_identity.current.account_id}/*"]
 
+    condition {
+      test = "ArnLike"
+      variable = "aws:SourceArn"
+      values = ["arn:aws:cloudtrail:*:${data.aws_caller_identity.current.account_id}:trail/*"]
+}
+
 
     condition {
       test = "StringEquals"
