@@ -1,5 +1,4 @@
 data "aws_caller_identity" "current" {}
-
 resource "aws_s3_bucket" "cloudtrail_logs" {
   bucket = "cloudtrail-logs-${data.aws_caller_identity.current.account_id}-ap-southeast-2"
 
