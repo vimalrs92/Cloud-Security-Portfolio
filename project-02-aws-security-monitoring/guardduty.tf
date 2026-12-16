@@ -1,7 +1,6 @@
 resource "aws_sns_topic" "security_alerts" {
   name = "${var.project_name}-alerts"
 }
-
 resource "aws_cloudwatch_event_rule" "guardduty_findings" {
   name = "${var.project_name}-guardduty-findings"
   description = "Capture GuardDuty security findings"
